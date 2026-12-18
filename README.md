@@ -5,4 +5,4 @@ Site personnel de Julien : une seule page statique (HTML, CSS et JavaScript, san
 - `index.html` : tout le site.
 - `CNAME` : le domaine pour GitHub Pages.
 
-Les repères jaunes « [À compléter] » marquent ce qui reste à remplir.
+Pour ajouter un projet ou l'atelier, une nouvelle section dans `index.html` suffit.

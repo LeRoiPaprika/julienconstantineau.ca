@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julien · projets</title>
-<meta name="claude:search" content="Site portfolio personnel, première version de travail : une page d'accueil où des lignes se tapent comme sur une machine à écrire, une section sur le projet Machine à écrire avec une petite démo à essayer au clavier, un emplacement pour l'atelier et une grille d'autres projets. Fond blanc, encre noire, accent rouge de ruban bicolore, lettres à empattements et chiffres de machine.">
+<title>Julien Constantineau</title>
+<meta name="claude:search" content="Site portfolio personnel, première version de travail : une page d'accueil où des lignes se tapent comme sur une machine à écrire, une section sur le projet Machine à écrire avec une petite démo à essayer au clavier, et des liens pour le joindre. Fond blanc, encre noire, accent rouge de ruban bicolore, lettres à empattements et chiffres de machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -110,11 +110,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <header>
   <div class="wrap">
-    <a class="nom" href="#haut">Julien</a>
+    <a class="nom" href="#haut">Julien Constantineau</a>
     <nav aria-label="Sections">
       <a href="#machine">Machine à écrire</a>
-      <a href="#atelier">Atelier</a>
-      <a href="#projets">Projets</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -125,10 +123,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
     <div class="wrap">
       <div>
         <h1>Julien<span>.</span><br>Mes projets.</h1>
-        <p class="bio"><span class="todo">[À compléter : nom complet et une phrase sur toi]</span></p>
+        <p class="bio">Je suis un élève en philosophie, je fais de la musique et parfois je dors mal.</p>
         <div class="liens">
           <a class="btn plein" href="#machine">Voir la Machine à écrire</a>
-          <a class="btn" href="#projets">Tous les projets</a>
+          <a class="btn" href="#contact">Me joindre</a>
         </div>
       </div>
       <div class="machine" aria-hidden="true">
@@ -154,9 +152,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
             <span>Écrire</span><i>→</i><span>Fin de séance</span><i>→</i><span>/juger</span><i>→</i><span>Word commenté</span><i>→</i><span>Écrire</span>
           </div>
           <p class="soft" style="margin-top:16px">En fin de séance, le texte part au juge, le skill /juger qui tourne avec Claude Code sur l'ordinateur. Il rend le Word du texte, surligné en trois couleurs (bon, pourrait être bon, incorrect), avec des commentaires et un bilan.</p>
-          <div class="statut">
-            <span class="todo">[À compléter : lien vers l'app ou le dépôt, captures d'écran]</span>
-          </div>
         </div>
         <div class="demo rv">
           <div class="machine">
@@ -179,33 +174,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
     </div>
   </section>
 
-  <section id="atelier">
-    <div class="wrap atelier">
-      <div class="rv">
-        <h2>Atelier</h2>
-        <p style="margin-top:18px;color:var(--soft)">La page d'accueil de l'atelier viendra ici.</p>
-        <p><span class="todo">[À compléter : ce qu'est l'atelier, son lien et une image]</span></p>
-      </div>
-      <div class="cadre rv"><div><div class="mono" style="font-size:15px">atelier</div><div style="font-size:15px;margin-top:6px">Aperçu à venir</div></div></div>
-    </div>
-  </section>
-
-  <section id="projets" style="padding-top:0">
-    <div class="wrap">
-      <div class="tete rv">
-        <h2>Autres projets</h2>
-        <p>À trier : ce sont des dépôts trouvés sur ton GitHub.</p>
-      </div>
-      <div class="grille" id="grille"></div>
-      <p class="avert rv">Retire ceux que tu ne veux pas montrer, et ajoute les autres. <span class="todo">[À compléter : description de chaque projet]</span></p>
-    </div>
-  </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="rv">
         <h2>Contact</h2>
-        <p style="margin-top:14px;color:var(--soft)"><span class="todo">[À compléter : courriel public, GitHub, autres liens]</span></p>
+        <p style="margin-top:14px;color:var(--soft)">Courriel : <a href="mailto:consjutineau@gmail.com">consjutineau@gmail.com</a><br>GitHub : <a href="https://github.com/LeRoiPaprika">LeRoiPaprika</a></p>
       </div>
       <a class="btn rv" href="#haut">Retour en haut ↑</a>
     </div>
@@ -213,7 +187,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 </main>
 
 <footer>
-  <div class="wrap"><span>julienconstantineau.ca</span><span>© 2026 Julien</span></div>
+  <div class="wrap"><span>julienconstantineau.ca</span><span>© 2026 Julien Constantineau</span></div>
 </footer>
 
 <script>
@@ -221,21 +195,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const attendre = ms => new Promise(r => setTimeout(r, reduit ? 0 : ms));
 
-// Autres projets
-const projets = [
-  {nom:'Ma vie en accordéon', depot:'ma-vie-en-accordeon', desc:'Simulateur de vie.'},
-  {nom:'Lecteur vocal', depot:'lecteur-vocal', desc:''},
-  {nom:'Orchestration d\'agents', depot:'Agent-orchestration', desc:''},
-  {nom:'Délégation', depot:'delegation-commun', desc:''}
-];
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('grille').innerHTML = projets.map(p => `
-  <article class="carte rv">
-    <div class="depot">${esc(p.depot)}</div>
-    <h3>${esc(p.nom)}</h3>
-    ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-    <span class="todo">[À compléter${p.desc ? ' : plus de détails' : ' : description'}]</span>
-  </article>`).join('');
 
 // Apparition au défilement
 const vus = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); vus.unobserve(e.target); } }), {threshold:.15});
