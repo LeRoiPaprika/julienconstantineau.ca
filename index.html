@@ -4,31 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Julien Constantineau</title>
+<meta name="description" content="Le site de Julien Constantineau, étudiant en philosophie et en droit, et de son projet : la Machine à écrire, une application pour écrire sans revenir en arrière.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Julien Constantineau">
+<meta property="og:description" content="Étudiant en philosophie et en droit. Son projet : la Machine à écrire, une application pour écrire sans revenir en arrière.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23c8141b'/></svg>">
 <meta name="claude:search" content="Site portfolio personnel, première version de travail : une page d'accueil où des lignes se tapent comme sur une machine à écrire, une section sur le projet Machine à écrire avec une petite démo à essayer au clavier, et des liens pour le joindre. Fond blanc, encre noire, accent rouge de ruban bicolore, lettres à empattements et chiffres de machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111114);--ink:light-dark(#141417,#ecebe7);--soft:light-dark(#66655f,#a4a39d);--line:light-dark(#e4e2dc,#2c2c33);--paper:light-dark(#ffffff,#1b1b20);--red:light-dark(#c8141b,#ff5b50);--band:#141417;--onband:#f3f2ee;--todo:light-dark(#fff1c2,#3a3112);--todoink:light-dark(#6b5200,#ffd970)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111114);--ink:light-dark(#141417,#ecebe7);--soft:light-dark(#66655f,#a4a39d);--line:light-dark(#e4e2dc,#2c2c33);--paper:light-dark(#ffffff,#1b1b20);--red:light-dark(#c8141b,#ff5b50);--band:light-dark(#141417,#26262d);--onband:#f3f2ee}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,"Times New Roman",Times,serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-weight:600;line-height:1.05;margin:0}
+h1,h2{font-weight:600;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,5vw,48px)}
-h3{font-size:22px;line-height:1.2}
-p{margin:0 0 14px;max-width:62ch}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.todo{display:inline-block;background:var(--todo);color:var(--todoink);font:500 13px/1.4 "IBM Plex Mono",monospace;padding:2px 7px;border-radius:3px}
+p{margin:0 0 14px;max-width:55ch}
+p,li{text-wrap:pretty}
 /* barre */
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;height:60px}
-header .nom{font-weight:600;font-size:20px;text-decoration:none;margin-right:auto}
-header nav{display:flex;gap:18px;font-size:16px;overflow-x:auto}
-header nav a{text-decoration:none;white-space:nowrap;padding:10px 0;transition:opacity .2s}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;min-height:60px}
+header .nom{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:20px;white-space:nowrap;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:18px;font-size:16px}
+header nav a{text-decoration:none;white-space:nowrap;padding:11px 0;transition:opacity .2s}
 header nav a:hover{opacity:.55}
+header nav a[aria-current]{text-decoration:underline 2px var(--red);text-underline-offset:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 /* accueil */
 .hero{padding:clamp(36px,7vw,84px) 0 clamp(40px,7vw,90px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -39,7 +43,7 @@ header nav a:hover{opacity:.55}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-size:16px;background:none;color:inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover,.btn.plein{background:var(--ink);color:var(--bg)}
 .btn.plein:hover{background:var(--red);border-color:var(--red)}
-.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 /* machine */
 .machine{position:relative}
 .rouleau{height:26px;border-radius:13px;background:linear-gradient(#2a2a30,#0d0d10 60%,#2a2a30);margin:0 -14px;position:relative;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.25)}
@@ -50,60 +54,62 @@ header nav a:hover{opacity:.55}
 .ligne{font:500 clamp(15px,1.9vw,19px)/1.5 "IBM Plex Mono",monospace;margin:0 0 .9em;position:relative;white-space:pre-wrap;transition:opacity .8s ease}
 .ligne.note{font-style:italic;color:var(--soft)}
 .ligne.note::before{content:"// ";color:var(--red)}
-.rat{position:relative;display:inline-block}
+.rat{position:relative;display:inline-block;text-decoration:none}
 .rat .x{position:absolute;left:0;top:0;color:var(--red);white-space:pre;overflow:hidden;width:0;transition:width .7s steps(24)}
 .rat.on .x{width:100%}
-.curseur{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--red);animation:clign 1.6s infinite}
+.curseur{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--red);animation:clign 1.6s 3}
 @keyframes clign{0%,80%{opacity:1}90%{opacity:0}100%{opacity:1}}
 /* sections */
 section{padding:clamp(56px,9vw,110px) 0}
-.tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 30px;margin-bottom:clamp(28px,4vw,48px)}
-.tete p{color:var(--soft);margin:0}
 .bande{background:var(--band);color:var(--onband)}
 .bande .soft{color:#b4b3ad}
-.bande .feuille{--paper:#fbfaf6;--line:#2c2c33;color:#141417;--soft:#6b6a64;--red:#c8141b}
-.mae{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.bande .feuille,.bande .frappe{--paper:#fbfaf6;--line:#2c2c33;color:#141417;--soft:#6b6a64;--red:#c8141b}
+.mae{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,64px);align-items:start}
 .mae h2{margin-bottom:18px}
-.points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.accroche{font-size:19px}
+.mae .demo{grid-column:2;grid-row:1/span 2}
+summary{width:fit-content;min-height:44px;padding:9px 0;font-size:18px;font-weight:600;cursor:pointer}
+summary::marker{color:#ff5b50}
+.points{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:16px}
 .points li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
 .points b{display:block;font-size:18px}
 .points span.ic{width:34px;height:34px;border-radius:50%;border:1.5px solid #f3f2ee;display:grid;place-items:center;font:500 14px "IBM Plex Mono",monospace}
 .points span.ic.r{border-color:#ff5b50;color:#ff5b50}
-.chaine{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;align-items:center;font-size:15px}
-.chaine span{padding:8px 14px;border-radius:999px;background:#26262d}
-.chaine i{font-style:normal;color:#ff5b50}
+.chaine{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 16px;align-items:center;font-size:15px}
+.chaine li{display:flex;align-items:center;gap:8px}
+.chaine span{padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--onband) 9%,transparent)}
+.chaine li+li::before{content:"→";content:"→"/"";color:#ff5b50}
 .demo .feuille{min-height:300px;max-height:420px;justify-content:flex-end}
-.demo .frappe{display:flex;align-items:center;gap:10px;border-top:1px dashed #d8d6cf;padding-top:14px;margin-top:6px;position:relative;z-index:2}
-.demo input{flex:1;font:500 17px "IBM Plex Mono",monospace;border:0;background:none;color:#141417;padding:10px 0;outline:none;caret-color:#c8141b}
-.demo input::placeholder{color:#a5a39b}
+.demo .frappe{display:flex;align-items:center;gap:10px;background:var(--paper);border-top:1px dashed #d8d6cf;margin:0 6px;padding:12px clamp(18px,4vw,40px) 14px;position:relative;z-index:2}
+.demo .frappe label{font-family:"IBM Plex Mono",monospace;color:var(--red)}
+.demo input{flex:1;font:500 17px "IBM Plex Mono",monospace;border:0;background:none;color:#141417;padding:10px 0;caret-color:var(--red)}
+.demo input::placeholder{color:var(--soft);opacity:1}
 .demo .outils{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:15px;color:#b4b3ad}
-.demo .outils .btn{border-color:#f3f2ee;color:#f3f2ee;min-height:40px;padding:0 16px;font-size:15px}
+.demo .outils .btn{border-color:#f3f2ee;color:#f3f2ee;padding:0 16px;font-size:15px}
 .demo .outils .btn:hover{background:#f3f2ee;color:#141417}
+.discret{min-height:44px;padding:0 6px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.discret:hover{color:#f3f2ee}
 .demo .mots{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:14px}
-kbd{font:500 13px "IBM Plex Mono",monospace;border:1px solid #55555e;border-radius:4px;padding:1px 6px}
-.statut{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-/* atelier */
-.atelier{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
-.cadre{aspect-ratio:16/10;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft);background:repeating-linear-gradient(-45deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px)}
-/* autres projets */
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
-.carte{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:180px;transition:transform .3s,border-color .3s}
-.carte:hover{transform:translateY(-4px);border-color:var(--ink)}
-.carte .depot{font:400 13px "IBM Plex Mono",monospace;color:var(--soft)}
-.carte p{margin:0;color:var(--soft)}
-.carte .todo{align-self:flex-start;margin-top:auto}
-.avert{margin-top:22px;color:var(--soft);font-size:15px}
+.demo .aide{font-size:14px;margin:12px 0 0}
+kbd{font:500 13px "IBM Plex Mono",monospace;border:1px solid #6a6a74;border-radius:4px;padding:1px 6px}
 /* contact */
 .contact{border-top:1px solid var(--line)}
-.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.contact .btn{margin:22px 0 12px}
+.contact p{color:var(--soft);margin:0}
+.contact p a{display:inline-block;padding:9px 0}
 footer{padding:28px 0 40px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-/* apparition */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
-.rv.in{opacity:1;transform:none}
-@media(max-width:860px){.hero .wrap,.mae,.atelier{grid-template-columns:minmax(0,1fr)}header nav{gap:14px;font-size:15px}}
-@media(max-width:520px){header nav a:nth-child(n+3){display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.curseur{animation:none}.rat .x,.ligne{transition:none}.carte{transition:none}}
+/* apparition : la classe « js » n'est posée que si le script tourne */
+@media screen and (prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(26px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
+}
+@media(max-width:900px){.rouleau{margin:0 -4px}.rouleau::before{left:-10px}.rouleau::after{right:-10px}}
+@media(max-width:860px){.hero .wrap,.mae{grid-template-columns:minmax(0,1fr)}.mae{row-gap:28px}.mae .demo{grid-column:auto;grid-row:auto}}
+@media(max-width:520px){header .wrap{column-gap:14px}header .nom{font-size:17px}header nav{gap:12px;font-size:15px}}
+@media(max-width:380px){header .wrap{column-gap:10px}header .nom{font-size:16px}header .long{display:none}}
+@media(hover:none) and (pointer:coarse){.clavier{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.curseur{animation:none}.rat .x,.ligne{transition:none}}
 </style>
 </head>
 <body>
@@ -112,7 +118,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   <div class="wrap">
     <a class="nom" href="#haut">Julien Constantineau</a>
     <nav aria-label="Sections">
-      <a href="#machine">Machine à écrire</a>
+      <a href="#machine">Machine<span class="long"> à écrire</span></a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -122,8 +128,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   <div class="hero">
     <div class="wrap">
       <div>
-        <h1>Julien<span>.</span><br>Mes projets.</h1>
-        <p class="bio">Je suis un élève en philosophie, je fais de la musique et parfois je dors mal.</p>
+        <h1>Julien<span>.</span><br>Mon projet.</h1>
+        <p class="bio">Je suis étudiant en philosophie et en droit, je fais de la musique et parfois je dors&nbsp;mal.</p>
         <div class="liens">
           <a class="btn plein" href="#machine">Voir la Machine à écrire</a>
           <a class="btn" href="#contact">Me joindre</a>
@@ -131,7 +137,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       </div>
       <div class="machine" aria-hidden="true">
         <div class="rouleau"></div>
-        <div class="feuille" id="hero-feuille"></div>
+        <div class="feuille" id="hero-feuille">
+          <p class="ligne">Bonjour.</p>
+          <p class="ligne">Je m'appelle Julien.</p>
+          <p class="ligne" data-rature>Je n'efface jamais rien.</p>
+          <p class="ligne">Je rature.</p>
+          <p class="ligne">Voici la Machine à écrire.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -141,48 +153,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       <div class="mae">
         <div class="rv">
           <h2>Machine à écrire</h2>
-          <p style="font-size:19px;margin:0 0 14px">Un projet pour les gens atteints du trouble du déficit d'attention, afin de retirer toute friction procédurale.</p>
-          <p class="soft">Une application pour écrire au fil de la plume, sans revenir en arrière. On tape une seule ligne. Entrée la valide : elle monte sur le rouleau, pâlit avec le temps et ne se retouche plus.</p>
-          <ul class="points">
-            <li><span class="ic">↵</span><div><b>Une ligne à la fois</b><span class="soft">Pas d'annuler. Le texte avance, comme sur une vraie machine.</span></div></li>
-            <li><span class="ic">◌</span><div><b>Tout s'efface pendant qu'on écrit</b><span class="soft">La colonne, la barre et le pointeur disparaissent. Il ne reste que le texte et le curseur.</span></div></li>
-            <li><span class="ic r">x</span><div><b>Des ratures, pas des retours</b><span class="soft">Maj + Retour arrière barre la dernière ligne de « x » rouges, comme un ruban bicolore. La rature reste.</span></div></li>
-            <li><span class="ic">//</span><div><b>Des notes pour le relecteur</b><span class="soft">Une ligne qui commence par // n'entre pas dans le texte : seul le juge la lit.</span></div></li>
-          </ul>
-          <div class="chaine" aria-label="Le cycle d'écriture">
-            <span>Écrire</span><i>→</i><span>Fin de séance</span><i>→</i><span>/juger</span><i>→</i><span>Word commenté</span><i>→</i><span>Écrire</span>
-          </div>
-          <p class="soft" style="margin-top:16px">En fin de séance, le texte part au juge, le skill /juger qui tourne avec Claude Code sur l'ordinateur. Il rend le Word du texte, surligné en trois couleurs (bon, pourrait être bon, incorrect), avec des commentaires et un bilan.</p>
+          <p class="accroche">Un projet pour les personnes qui ont un trouble de l'attention, afin de retirer toutes les étapes entre l'idée et la&nbsp;page.</p>
         </div>
         <div class="demo rv">
           <div class="machine">
             <div class="rouleau"></div>
-            <div class="feuille" id="demo-feuille"></div>
+            <div class="feuille" id="demo-feuille" role="log" aria-label="Texte tapé"></div>
           </div>
-          <div class="frappe" style="background:#fbfaf6;margin:0 6px;padding:12px clamp(18px,4vw,40px) 14px;border-top:1px dashed #d8d6cf">
-            <label for="demo-ligne" class="mono" style="color:#c8141b" aria-hidden="true">›</label>
-            <input id="demo-ligne" autocomplete="off" spellcheck="false" placeholder="Essayez : tapez une phrase, puis Entrée" aria-label="Ligne de frappe de la démo">
+          <div class="frappe">
+            <label for="demo-ligne" aria-hidden="true">›</label>
+            <input id="demo-ligne" autocomplete="off" spellcheck="false" placeholder="Tapez une phrase ici" aria-label="Ligne de frappe de la démo">
           </div>
           <div class="outils">
             <button class="btn" id="b-valider" type="button">Valider</button>
             <button class="btn" id="b-raturer" type="button">Raturer</button>
-            <button class="btn" id="b-vider" type="button">Recommencer</button>
-            <span class="mots" id="mots">0 mot</span>
+            <button class="discret" id="b-vider" type="button">Recommencer</button>
+            <span class="mots" id="mots" role="status">0 mot gardé</span>
           </div>
-          <p class="soft" style="font-size:14px;margin-top:12px"><kbd>Entrée</kbd> valide · <kbd>Maj</kbd> + <kbd>Retour arrière</kbd> rature · <kbd>//</kbd> au début pour une note. Une démo simplifiée, rien n'est gardé.</p>
+          <p class="soft aide"><span class="clavier"><kbd>Entrée</kbd> valide · <kbd>Maj</kbd> + <kbd>Retour arrière</kbd> rature · </span><kbd>//</kbd> au début pour une note. Une démo simplifiée, rien n'est&nbsp;enregistré.</p>
+        </div>
+        <div class="rv">
+          <p class="soft">Une application pour écrire au fil de la plume, sans revenir en arrière. On tape une seule ligne. Entrée la valide : elle monte sur le rouleau, pâlit avec le temps et ne se retouche&nbsp;plus.</p>
+          <p class="soft">L'application fonctionne, mais elle reste privée : seule cette démo est&nbsp;publique.</p>
+          <details>
+            <summary>Comment ça marche</summary>
+            <ul class="points">
+              <li><span class="ic" aria-hidden="true">↵</span><div><b>Une ligne à la fois</b><span class="soft">Pas d'annuler. Le texte avance, comme sur une vraie&nbsp;machine.</span></div></li>
+              <li><span class="ic" aria-hidden="true">◌</span><div><b>Tout s'efface pendant qu'on écrit</b><span class="soft">La colonne, la barre et le pointeur disparaissent. Il ne reste que le texte et le&nbsp;curseur.</span></div></li>
+              <li><span class="ic r" aria-hidden="true">x</span><div><b>Des ratures, pas des retours</b><span class="soft">Maj + Retour arrière barre la dernière ligne de « x » rouges, comme un ruban bicolore. La rature&nbsp;reste.</span></div></li>
+              <li><span class="ic" aria-hidden="true">//</span><div><b>Des notes pour le relecteur</b><span class="soft">Le relecteur est une intelligence artificielle qui commente le texte après la séance. Une ligne qui commence par // n'entre pas dans le texte : lui seul la&nbsp;lit.</span></div></li>
+            </ul>
+            <ol class="chaine" aria-label="Le cycle d'écriture">
+              <li><span>Écrire</span></li><li><span>Fin de séance</span></li><li><span>Relecture</span></li><li><span>Texte commenté</span></li><li><span>Écrire</span></li>
+            </ol>
+            <p class="soft">En fin de séance, le texte part au relecteur. Il rend un document Word surligné en trois couleurs (bon, pourrait être bon, incorrect), avec des commentaires et un&nbsp;bilan.</p>
+          </details>
         </div>
       </div>
     </div>
   </section>
 
-
   <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="rv">
-        <h2>Contact</h2>
-        <p style="margin-top:14px;color:var(--soft)">Courriel : <a href="mailto:consjutineau@gmail.com">consjutineau@gmail.com</a><br>GitHub : <a href="https://github.com/LeRoiPaprika">LeRoiPaprika</a></p>
-      </div>
-      <a class="btn rv" href="#haut">Retour en haut ↑</a>
+    <div class="wrap rv">
+      <h2>Contact</h2>
+      <a class="btn plein" href="mailto:consjutineau@gmail.com">M'écrire</a>
+      <p>Courriel : <a href="mailto:consjutineau@gmail.com">consjutineau@gmail.com</a><br>GitHub : <a href="https://github.com/LeRoiPaprika">LeRoiPaprika</a></p>
     </div>
   </section>
 </main>
@@ -196,10 +211,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const attendre = ms => new Promise(r => setTimeout(r, reduit ? 0 : ms));
 
-
 // Apparition au défilement
 const vus = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); vus.unobserve(e.target); } }), {threshold:.15});
+document.documentElement.classList.add('js');
 document.querySelectorAll('.rv').forEach(el => vus.observe(el));
+
+// Menu : la section où l'on se trouve
+const liens = [...document.querySelectorAll('header nav a')];
+const sections = liens.map(a => document.querySelector(a.hash));
+function situer() {
+  const enBas = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const ici = enBas ? sections.length - 1 : sections.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight * .4);
+  liens.forEach((a, i) => i === ici ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', situer, {passive:true});
+addEventListener('resize', situer);
+situer();
 
 // Rouleau : les lignes anciennes pâlissent
 function palir(feuille) {
@@ -210,30 +237,26 @@ function palir(feuille) {
 function raturer(ligne) {
   const t = ligne.textContent;
   ligne.textContent = '';
-  const s = document.createElement('span'); s.className = 'rat'; s.textContent = t;
-  const x = document.createElement('span'); x.className = 'x'; x.textContent = t.replace(/\S/g, 'x');
+  const s = document.createElement('s'); s.className = 'rat'; s.textContent = t;
+  const x = document.createElement('span'); x.className = 'x'; x.setAttribute('aria-hidden', 'true'); x.textContent = t.replace(/\S/g, 'x');
   s.appendChild(x); ligne.appendChild(s);
   requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('on')));
 }
 
-// Accueil : lignes tapées toutes seules
+// Accueil : la première ligne est déjà là, les suivantes se tapent toutes seules
 const heroF = document.getElementById('hero-feuille');
-const texte = [
-  {t:'Bonjour.'},
-  {t:'Je m\'appelle Julien.'},
-  {t:'Je n\'efface jamais rien.', rature:true},
-  {t:'Je rature.'},
-  {t:'Voici mes projets.'}
-];
 async function taper() {
-  for (const l of texte) {
-    const p = document.createElement('p'); p.className = 'ligne';
-    const t = document.createElement('span'); const c = document.createElement('span'); c.className = 'curseur';
-    p.append(t, c); heroF.appendChild(p); palir(heroF);
-    for (const ch of l.t) { t.textContent += ch; await attendre(55 + Math.random() * 70); }
-    await attendre(500);
-    if (l !== texte[texte.length - 1]) c.remove();
-    if (l.rature) { await attendre(300); raturer(t); await attendre(900); }
+  const lignes = [...heroF.children];
+  const curseur = document.createElement('span'); curseur.className = 'curseur';
+  heroF.replaceChildren();
+  for (const p of lignes) {
+    const texte = p.textContent;
+    const t = document.createElement('span');
+    p.replaceChildren(t, curseur); heroF.append(p); palir(heroF);
+    if (reduit || p === lignes[0]) t.textContent = texte;
+    else for (const ch of texte) { t.textContent += ch; await attendre(22 + Math.random() * 22); }
+    await attendre(200);
+    if ('rature' in p.dataset) { curseur.remove(); raturer(t); await attendre(900); }
   }
 }
 taper();
@@ -242,10 +265,17 @@ taper();
 const demoF = document.getElementById('demo-feuille');
 const champ = document.getElementById('demo-ligne');
 const motsEl = document.getElementById('mots');
+let retour;
 function compter() {
+  clearTimeout(retour);
   let n = 0;
   demoF.querySelectorAll('.ligne:not(.note):not(.raturee)').forEach(l => { n += (l.textContent.match(/\S+/g) || []).length; });
-  motsEl.textContent = n + (n > 1 ? ' mots' : ' mot');
+  motsEl.textContent = n + (n > 1 ? ' mots gardés' : ' mot gardé');
+}
+function dire(message) {
+  clearTimeout(retour);
+  motsEl.textContent = message;
+  retour = setTimeout(compter, 2000);
 }
 function valider() {
   const v = champ.value.trim();
@@ -257,7 +287,8 @@ function valider() {
 }
 function raturerDerniere() {
   const l = [...demoF.querySelectorAll('.ligne:not(.note)')].pop();
-  if (!l || l.classList.contains('raturee')) return;
+  if (!l) return dire('Rien à raturer');
+  if (l.classList.contains('raturee')) return dire('Déjà raturée');
   l.classList.add('raturee'); raturer(l); compter();
 }
 champ.addEventListener('keydown', e => {
