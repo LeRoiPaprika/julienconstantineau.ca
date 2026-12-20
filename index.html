@@ -105,6 +105,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 }
 @media(max-width:860px){.hero .wrap,.mae{grid-template-columns:minmax(0,1fr)}.mae{row-gap:28px}.mae .demo{grid-column:auto;grid-row:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.curseur{animation:none}.rat .x,.ligne{transition:none}}
+/* robot */
+@media(min-width:861px){.hero{padding-top:128px}} /* place pour le robot et ses sauts sous la barre */
+.scene{position:relative;isolation:isolate}
+.robot{position:absolute;z-index:-1;right:26px;bottom:100%;width:70px;height:90px}
+.robot:focus-visible{outline:none}
+.robot:focus-visible::after{content:"";position:absolute;inset:-5px -5px 0;border:2px solid var(--red)}
+.robot svg{display:block;width:70px;height:90px;overflow:visible;fill:var(--ink);pointer-events:none}
+.robot .rouge{fill:var(--red)}
+.robot .yeux{fill:color-mix(in srgb,var(--soft) 45%,var(--bg));transition:fill .15s}
+.robot.vif g{transition:translate var(--d,.35s) var(--c,ease),rotate var(--d,.35s) var(--c,ease)}
+.robot .corps{transform-origin:35px 45px}
+.robot .haut{transform-origin:35px 70px}
+.robot .bg{transform-origin:5px 45px}
+.robot .bd{transform-origin:65px 45px}
+.robot.allume .yeux,.robot:not(.vif):is(:hover,:focus-visible) .yeux{fill:var(--red)}
+.robot:not(.vif):is(:hover,:focus-visible) .bd{rotate:-180deg}
+.robot.calme .poitrine{animation:souffle 2.6s step-end infinite}
+.robot.calme .tete{animation:tete 2.6s step-end infinite}
+@keyframes souffle{0%{translate:0 0}18%{translate:0 -1px}32%{translate:0 -2px}66%{translate:0 -1px}80%{translate:0 0}}
+@keyframes tete{0%{translate:0 0}26%{translate:0 -1px}73%{translate:0 0}}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){.robot:not(.vif) .corps{translate:0 105px}}
+@media(max-width:860px){.scene{margin-top:100px}}
+@media(prefers-reduced-motion:reduce){.robot .yeux{transition:none}}
 </style>
 </head>
 <body>
@@ -129,6 +152,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
           <a class="btn" href="#contact">Me joindre</a>
         </div>
       </div>
+      <div class="scene">
+        <a class="robot" aria-label="Meilleur Robot, dossier privé sur GitHub" href="https://github.com/login?return_to=%2FLeRoiPaprika%2Fmeilleur-robot">
+          <svg viewBox="0 0 70 90" aria-hidden="true"><g class="corps">
+          <g class="jg"><path d="M10.7 80.7h9.3v8.6h-9.3zM20 80h9.3v9.3h-9.3zM20.7 70.7h8.6v9.3h-8.6z"/></g><g class="jd"><path d="M40.7 70.7h8.6v9.3h-8.6zM40.7 80h9.3v9.3h-9.3zM50 80.7h9.3v8.6h-9.3z"/></g>
+          <g class="haut"><g class="poitrine">
+          <g class="tete"><path d="M10.7 10.7h9.3v9.3h-9.3zM20 10.7h9.3v8.6h-9.3zM10.7 20h8.6v10h-8.6zM10.7 30h8.6v9.3h-8.6zM40.7 10.7h9.3v8.6h-9.3zM50 10.7h9.3v9.3h-9.3zM50.7 20h8.6v10h-8.6zM50.7 30h8.6v9.3h-8.6zM30.7 10.7h8.6v9.3h-8.6zM30.7 20h8.6v10h-8.6zM30 30h10v9.3h-10zM20.7 30.7h9.3v8.6h-9.3zM40 30.7h9.3v8.6h-9.3z"/><path class="rouge" d="M30.7 0.7h8.6v8.6h-8.6z"/><path class="yeux" d="M20.7 20.7h8.6v8.6h-8.6zM40.7 20.7h8.6v8.6h-8.6z"/></g>
+          <path d="M10.7 40.7h8.6v9.3h-8.6zM10.7 50h9.3v10h-9.3zM10.7 60h8.6v9.3h-8.6zM20 50.7h9.3v8.6h-9.3zM50.7 40.7h8.6v9.3h-8.6zM50 50h9.3v10h-9.3zM50.7 60h8.6v9.3h-8.6zM40.7 50.7h9.3v8.6h-9.3zM20.7 60.7h9.3v8.6h-9.3zM30 60.7h10v8.6h-10zM40 60.7h9.3v8.6h-9.3z"/><path class="rouge" d="M20.7 40.7h9.3v8.6h-9.3zM30 40.7h10v9.3h-10zM40 40.7h9.3v8.6h-9.3zM30.7 50h8.6v9.3h-8.6z"/>
+          <g class="bg"><path d="M0.7 40.7h8.6v9.3h-8.6zM0.7 50h8.6v10h-8.6zM0.7 60h8.6v9.3h-8.6z"/></g><g class="bd"><path d="M60.7 40.7h8.6v9.3h-8.6zM60.7 50h8.6v10h-8.6zM60.7 60h8.6v9.3h-8.6z"/></g>
+          </g></g></g></svg>
+        </a>
       <div class="machine" aria-hidden="true">
         <div class="rouleau"></div>
         <div class="feuille" id="hero-feuille">
@@ -138,6 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
           <p class="ligne">Je rature.</p>
           <p class="ligne">Voici la Machine à écrire.</p>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -327,6 +361,132 @@ if (!reduit) {
   }, {threshold:1}).observe(invite);
 }
 }
+</script>
+<script>
+/* robot : il grimpe derrière la feuille, salue, respire, puis s'exerce de temps en temps */
+(() => {
+  const lien = document.querySelector('.robot');
+  if (!lien || !matchMedia('(prefers-reduced-motion:no-preference)').matches) return;
+  const svg = lien.querySelector('svg');
+  const [corps, haut, tete, bg, bd, jg, jd] = ['corps', 'haut', 'tete', 'bg', 'bd', 'jg', 'jd'].map(c => svg.querySelector('.' + c));
+  const MONTE = 'cubic-bezier(.2,.7,.3,1)', TOMBE = 'cubic-bezier(.6,0,.9,.5)', DOUX = 'cubic-bezier(.45,0,.2,1)', REBOND = 'cubic-bezier(.3,1.3,.5,1)';
+  const hasard = (a, b) => a + Math.random() * (b - a), entier = (a, b) => Math.floor(hasard(a, b + 1));
+
+  // y, r : corps ; h, penche : buste ; tx : tête ; bg, bd : angle des bras ; lg, ld : leur glissement ; jg, jd : jambes
+  const DEBOUT = { y: 0, h: 0, penche: 0, tx: 0, bg: 0, bd: 0, lg: 0, ld: 0, jg: 0, jd: 0, oeil: 0 };
+  const etat = { ...DEBOUT, r: 0 };
+  const debout = () => ({ ...DEBOUT, r: etat.r > 180 ? 360 : 0 });
+  function pose(p, ms, courbe = DOUX) {
+    Object.assign(etat, p);
+    svg.style.setProperty('--d', ms + 'ms'); svg.style.setProperty('--c', courbe);
+    corps.style.translate = `0 ${etat.y}px`; corps.style.rotate = etat.r + 'deg';
+    haut.style.translate = `0 ${etat.h}px`; haut.style.rotate = etat.penche + 'deg';
+    tete.style.translate = etat.tx + 'px 0';
+    bg.style.translate = `0 ${etat.lg}px`; bg.style.rotate = etat.bg + 'deg';
+    bd.style.translate = `0 ${etat.ld}px`; bd.style.rotate = etat.bd + 'deg';
+    jg.style.translate = etat.jg + 'px 0'; jd.style.translate = etat.jd + 'px 0';
+    lien.classList.toggle('allume', !!etat.oeil);
+    if (!ms) getComputedStyle(corps).rotate;
+  }
+
+  // Une suite à la fois : en lancer une autre arrête la précédente, qui repart de la position en cours.
+  let jeton = 0, minuterie, survol = false, visible = false, sorti = false, derniere;
+  const ARRET = {};
+  async function jouer(suite) {
+    const j = ++jeton;
+    const geste = (p, ms, courbe, pause = 0) => {
+      pose(p, ms, courbe);
+      return new Promise((ok, non) => setTimeout(() => j === jeton ? ok() : non(ARRET), ms + pause));
+    };
+    try { await suite(geste); return true; } catch (e) { if (e !== ARRET) throw e; return false; }
+  }
+
+  async function sortie(g) {
+    await g({ lg: -53 }, 180, REBOND, 160);
+    await g({ ld: -53 }, 180, REBOND, 340);
+    await g({ y: 58, lg: -6, ld: -6, oeil: 1 }, 340, MONTE, 260);
+    await g({ tx: -4 }, 150, DOUX, 280);
+    await g({ tx: 4 }, 200, DOUX, 320);
+    await g({ tx: 0 }, 130, DOUX);
+    await g({ y: 46, lg: 6, ld: 6, penche: -3 }, 230, DOUX, 90);
+    await g({ y: 32, lg: 20, ld: 20, penche: 3 }, 250, DOUX, 110);
+    await g({ bg: 0, bd: 0, lg: 0, ld: 0 }, 0);
+    await g({ y: -14, penche: 0 }, 230, MONTE);
+    await g({ y: 0 }, 140, TOMBE);
+    await g({ h: 6 }, 80, MONTE);
+    await g({ h: 0 }, 160, REBOND, 180);
+    await g({ bd: -180 }, 300, REBOND, 40);
+    for (let i = 0; i < 3; i++) { await g({ bd: -138 }, 140, DOUX); await g({ bd: -180 }, 150, DOUX); }
+    await g(debout(), 320, REBOND, 100);
+  }
+
+  const gymnastique = [
+    async function sauts(g) {
+      for (let n = entier(3, 5); n--;) {
+        await g({ y: -9, bg: 150, bd: -150, jg: -5, jd: 5 }, 160, MONTE); await g({ y: 0 }, 110, TOMBE, 50);
+        await g({ y: -9, bg: 0, bd: 0, jg: 0, jd: 0 }, 160, MONTE); await g({ y: 0 }, 110, TOMBE, 50);
+      }
+    },
+    async function flexions(g) {
+      for (let n = entier(2, 4); n--;) {
+        await g({ h: 10, bg: 90, bd: -90, jg: -3, jd: 3 }, 280, DOUX, 170);
+        await g({ h: 0, bg: 0, bd: 0, jg: 0, jd: 0 }, 250, DOUX, 150);
+      }
+    },
+    async function etirements(g) {
+      let cote = Math.random() < .5 ? -1 : 1;
+      for (let n = entier(2, 4); n--; cote = -cote) {
+        await g({ penche: 14 * cote, bg: cote > 0 ? 180 : 0, bd: cote < 0 ? -180 : 0 }, 400, DOUX, hasard(300, 600));
+      }
+      await g({ penche: 0, bg: 0, bd: 0 }, 350, DOUX);
+    },
+    async function salto(g) {
+      if (etat.r) await g({ r: 0 }, 0);
+      await g({ h: 7, bg: 25, bd: -25 }, 220, DOUX, 120);
+      await g({ h: 0, y: -24, r: 90, bg: 0, bd: 0 }, 130, MONTE, 20);
+      await g({ r: 180 }, 100, DOUX, 20);
+      await g({ r: 270 }, 100, DOUX, 20);
+      await g({ r: 360, y: 0 }, 130, TOMBE);
+      await g({ h: 7 }, 80, MONTE);
+      await g({ h: 0, bg: 150, bd: -150, oeil: 1 }, 240, REBOND, 420);
+      await g(debout(), 300, DOUX);
+    },
+  ];
+
+  function calme() {
+    lien.classList.add('calme');
+    clearTimeout(minuterie); minuterie = setTimeout(exercice, hasard(7000, 14000));
+  }
+  async function exercice() {
+    if (!visible || document.hidden) return calme();
+    const choix = gymnastique.filter(x => x !== derniere);
+    derniere = choix[entier(0, choix.length - 1)];
+    lien.classList.remove('calme');
+    if (await jouer(derniere)) calme();
+  }
+  async function sortir() {
+    if (sorti) return; sorti = true;
+    lien.style.pointerEvents = '';
+    if (await jouer(sortie)) calme();
+  }
+  function saluer() {
+    survol = sorti = true; clearTimeout(minuterie); lien.style.pointerEvents = '';
+    jouer(g => g({ ...debout(), bd: -180, oeil: 1 }, 350, REBOND));
+  }
+  async function quitter() {
+    if (!survol) return; survol = false;
+    if (await jouer(g => g(debout(), 350, REBOND))) calme();
+  }
+
+  pose({ y: 105, bg: 180, bd: -180, lg: -28, ld: -28 }, 0);
+  lien.classList.add('vif'); lien.style.pointerEvents = 'none';
+  lien.addEventListener('mouseenter', saluer); lien.addEventListener('mouseleave', quitter);
+  lien.addEventListener('focus', () => lien.matches(':focus-visible') && saluer()); lien.addEventListener('blur', quitter);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (!sorti) { clearTimeout(minuterie); if (visible) minuterie = setTimeout(sortir, 3000); }
+  }).observe(lien.parentElement);
+})();
 </script>
 </body>
 </html>
